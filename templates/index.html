@@ -1,0 +1,82 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alert Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='js/css/style.css') }}" />
+  <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+  <script>
+    const socket = io();
+
+    socket.on('update_alerts', (data) => {
+      const alertsContainer = document.querySelector('.alerts');
+      alertsContainer.innerHTML = ''; // Clear existing
+
+      
+      data.alerts.forEach(alert => {
+        const div = document.createElement('div');
+        div.className = 'alert ' + alert.type;
+        div.innerHTML = `
+          <span>${alert.msg}</span>
+          <span>${alert.value}</span>
+          <span>${alert.time}</span>
+        `;
+        alertsContainer.appendChild(div);
+      });
+    });
+    
+    socket.on('update_values', (data) => {
+    const tempBox = document.querySelector('.box.Temperatura');
+    const humBox = document.querySelector('.box.Humidade');
+
+    if (tempBox && data.temp !== undefined) {
+      tempBox.textContent = `${data.temp}°C`;
+    }
+    if (humBox && data.humidity !== undefined) {
+      humBox.textContent = `${data.humidity}%`;
+    }
+  });
+  </script>
+
+</head>
+<body>
+  <section>
+    <a href="{{ url_for('login.login_form') }}" class="login-button">Login</a>
+    <div class="dashboard">
+      <div class="main-display">
+        {%for key, value in sensores.items()%}
+        <div>{{key}}</div>
+        <div class="box {{key}}">
+          {{value}}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="alerts">
+        {% for alert in alerts %}
+      <div class="alert {{ alert.type }}">
+        <span>{{ alert.msg }}</span>
+        <span>{{ alert.value }}</span>
+        <span>{{ alert.time }}</span>
+      </div>
+    {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="dashboard">
+    O projeto tem como objetivo simular o monitoramento de temperatura e umidade de rações em um silo, de forma remota e automática, assim garantindo que a alimentação dos animais de uma fazenda seja administrada de maneira mais simples, segura e automatizada. A variação da umidade e da temperatura é simulada e testada através de uma lâmpada e uma ventoinha, respectivamente aumentando e diminuindo a temperatura e no caso de a simulação apresentar alta umidade, os dois equipamentos são ativados. O sensor analisa temperatura e umidade no interior do silo, enviando atualizações constantes para o servidor, além disso, o próprio sistema real seria capaz de aquecer e resfriar os grãos para mais praticidade. 
+
+O cenário do projeto é baseado na Fazenda Experimental Gralha Azul (FEGA), que com área aproximada de 1400 hectares, desempenha um papel essencial no desenvolvimento de novas tecnologias agrícolas e na formação de profissionais altamente capacitados de diversos cursos e áreas. Além disso, sua atuação na sustentabilidade e conservação ambiental fortalece a relação entre produção agropecuária e preservação dos recursos naturais. Sabendo da importância da alimentação correta dos animais presentes na FEGA, presume-se necessária a implementação de um sistema de monitoramento de umidade e temperatura das rações presentes nos silos.  
+
+Fazendo uma análise técnica sobre o armazenamento de grãos, temos que para grãos como milho, soja, trigo, arroz, a temperatura ideal está abaixo de 20°C, já em alguns casos, o ideal é entre 10°C e 15°C, quanto a umidade, geralmente abaixo de 14% é suficiente. 
+
+O principal objetivo é que o sistema permita maior controle, automação e segurança no armazenamento de rações, facilitando a tomada de decisões por parte dos responsáveis da fazenda, além de oferecer histórico de dados, visualização em tempo real e controle remoto de dispositivos. 
+
+Com isso, temos que o nosso projeto serve como prova de conceito para possíveis futuras implementações em escala real dentro da FEGA, com possibilidade de expansão para outros setores de produção rural.
+</div>  
+</section>
+</body>
+</html>

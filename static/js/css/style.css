@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  background: #fff;
+}
+
+.login-button {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  background: #111;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 100px auto;
+  max-width: 800px;
+  background-color: #1e1e1e;
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+}
+
+.main-display {
+  display: flex;
+  flex-direction: column;
+  color: white;
+  justify-content: space-around;
+  padding: 10px 0;
+}
+
+.box {
+  background: white;
+  color: #f44336;
+  border-radius: 15px;
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5em;
+  font-weight: bold;
+}
+
+.box.humidity {
+  color: #00bcd4;
+}
+
+.box img {
+  height: 50px;
+  margin-right: 15px;
+}
+
+.alerts {
+  margin-top: 20px;
+}
+
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffefe;
+  border-radius: 20px;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.alert.hum {
+  color: #00bcd4;
+}
+
+.alert.temp {
+  color: #ee4040;
+}
+
+.alert-icon {
+  margin-right: 10px;
+}
+.box.Humidade {
+  color: #00bcd4;
+}
